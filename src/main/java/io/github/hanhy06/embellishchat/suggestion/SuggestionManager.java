@@ -12,7 +12,6 @@ import net.minecraft.client.gui.screens.ChatScreen;
 
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.multiplayer.PlayerInfo;
-import net.minecraft.util.Mth;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -120,7 +119,7 @@ public class SuggestionManager {
             width = Math.max(width,font.width(activeCandidate.get(firstIndex + i)));
         }
 
-        int left = Mth.clamp(
+        int left = Math.clamp(
                 editBox.getScreenX(tokenStart),
                 editBox.getScreenX(0),
                 editBox.getScreenX(0) + editBox.getInnerWidth() - width - 8

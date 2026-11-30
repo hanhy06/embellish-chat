@@ -3,7 +3,6 @@ package io.github.hanhy06.embellishchat.styling.util;
 import io.github.hanhy06.embellishchat.styling.data.Run;
 import io.github.hanhy06.embellishchat.styling.data.Runs;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 
@@ -16,7 +15,7 @@ public class TextSliceUtil {
         List<Run> list = new ArrayList<>();
         StringBuilder all = new StringBuilder();
 
-        text.visit((FormattedText.StyledContentConsumer<Void>) (style, content) -> {
+        text.visitWithoutResult((style, content) -> {
             int start = all.length();
             all.append(content);
             int end = all.length();

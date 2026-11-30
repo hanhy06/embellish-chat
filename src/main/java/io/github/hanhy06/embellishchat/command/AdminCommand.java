@@ -1,8 +1,6 @@
 package io.github.hanhy06.embellishchat.command;
 
 import com.mojang.authlib.GameProfile;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import io.github.hanhy06.embellishchat.EmbellishChat;
@@ -11,9 +9,12 @@ import io.github.hanhy06.embellishchat.config.ConfigManager;
 import io.github.hanhy06.embellishchat.util.PlaceHolderUtil;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
@@ -36,26 +37,26 @@ public class AdminCommand {
         CommandRegistrationCallback.EVENT.register((commandDispatcher, commandRegistryAccess, registrationEnvironment) -> commandDispatcher.register(
                 Commands.literal(EmbellishChat.MOD_ID)
                         .then(Commands.literal("reload")
-                                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                                 .executes(AdminCommand::executeReloadConfig)
                         )
                         .then(Commands.literal("ban")
-                                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                                 .then(Commands.argument("target", EntityArgument.players())
                                         .executes(context -> executeBanOrPardon(context, true))
                                 )
                         )
                         .then(Commands.literal("pardon")
-                                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                                 .then(Commands.argument("target", EntityArgument.players())
                                         .executes(context -> executeBanOrPardon(context, false))
                                 )
                         )
                         .then(Commands.literal("stress_test")
-                                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                                .then(Commands.argument("ticks", IntegerArgumentType.integer())
-                                        .then(Commands.argument("count", IntegerArgumentType.integer())
-                                                .then(Commands.argument("text", StringArgumentType.string())
+                                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                                .then(Commands.argument("ticks", IntegerArgument.integer())
+                                        .then(Commands.argument("count", IntegerArgument.integer())
+                                                .then(Commands.argument("text", StringArgument.string())
                                                         .executes(AdminCommand::executeStressTest)))
                                 )
                                 .then(Commands.literal("stop")
@@ -71,9 +72,9 @@ public class AdminCommand {
                                 )
                         )
                         .then(Commands.literal("regex_test")
-                                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                                .then(Commands.argument("regex",StringArgumentType.string())
-                                        .then(Commands.argument("text",StringArgumentType.string())
+                                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                                .then(Commands.argument("regex",StringArgument.string())
+                                        .then(Commands.argument("text",StringArgument.string())
                                                 .executes(AdminCommand::executeRegexTest))
                                 )
                         )
@@ -132,9 +133,9 @@ public class AdminCommand {
             return 0;
         }
 
-        int ticks = IntegerArgumentType.getInteger(context, "ticks");
-        int count = IntegerArgumentType.getInteger(context, "count");
-        String text = StringArgumentType.getString(context, "text");
+        int ticks = IntegerArgument.getInteger(context, "ticks");
+        int count = IntegerArgument.getInteger(context, "count");
+        String text = StringArgument.getString(context, "text");
         CommandSourceStack source = context.getSource();
         ServerPlayer player = source.getPlayer();
 
@@ -160,8 +161,8 @@ public class AdminCommand {
     }
 
     private static int executeRegexTest(CommandContext<CommandSourceStack> context){
-        String text = StringArgumentType.getString(context,"text");
-        String regex = StringArgumentType.getString(context,"regex");
+        String text = StringArgument.getString(context,"text");
+        String regex = StringArgument.getString(context,"regex");
         MutableComponent result = Component.empty();
 
         Matcher matcher;

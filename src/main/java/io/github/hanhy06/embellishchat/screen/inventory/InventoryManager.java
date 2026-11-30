@@ -1,6 +1,5 @@
 package io.github.hanhy06.embellishchat.screen.inventory;
 
-import it.unimi.dsi.fastutil.objects.ReferenceSortedSets;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -14,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.TooltipDisplay;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.UUID;
 
@@ -65,7 +65,7 @@ public class InventoryManager {
         Inventory playerInventory = player.getInventory();
 
         ItemStack grayPane = new ItemStack(Items.STAINED_GLASS_PANE.black());
-        grayPane.set(DataComponents.TOOLTIP_DISPLAY,new TooltipDisplay(true, ReferenceSortedSets.emptySet()));
+        grayPane.set(DataComponents.TOOLTIP_DISPLAY,new TooltipDisplay(true, true, Collections.emptySortedSet()));
         for (int i = 0; i < 54; i++) {
             inventory.setItem(i, grayPane.copy());
         }

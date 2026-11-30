@@ -41,7 +41,7 @@ public class ChatScreenMixin {
     }
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta, CallbackInfo ci){
+    public void extractRenderState(GuiGraphicsExtractor graphics, CallbackInfo ci){
         suggestions.render(graphics);
     }
 }

@@ -91,7 +91,7 @@ public class BubbleUtil {
     private static Component preprocessing(Component text) {
         MutableComponent result = Component.empty();
 
-        text.visit((style, content) -> {
+        text.visitWithoutResult((style, content) -> {
             Style newStyle = style.withBold(true);
             if (style.getFont() instanceof FontDescription.AtlasSprite || style.getFont() instanceof FontDescription.PlayerSprite) {
                 newStyle = newStyle.withFont(null);
