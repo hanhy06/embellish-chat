@@ -1,5 +1,7 @@
 # gradle
 
+.codex/
+
 .gradle/
 build/
 out/
